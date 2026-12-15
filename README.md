@@ -35,9 +35,9 @@ Reading long articles on a screen is tiring. Click the icon, confirm, and the ar
 
 ## Installation
 
-SiteToEpub is not in the extension stores yet. Load it from the source:
+SiteToEpub is not in the extension stores yet. Load it yourself:
 
-1. Download this repository (green **Code** button → *Download ZIP*) and unpack it, or clone it with git.
+1. Download `sitetoepub-1.0.0.zip` from the [latest release](https://github.com/lucky-pirates/SiteToEpub/releases/latest) and extract it to a folder you will keep — the browser loads the extension from that folder on every start. (You can also clone this repository instead; the release zip is simply the same files without the tests and tooling.)
 2. Open `chrome://extensions` (in Edge `edge://extensions`) and turn on **Developer mode**.
 3. Click **Load unpacked** and select the folder that contains `manifest.json`.
 4. Pin the icon to the toolbar, open an article and click it.
