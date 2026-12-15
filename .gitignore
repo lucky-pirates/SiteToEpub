@@ -1,0 +1,22 @@
+# lokálne balíčky rozšírenia
+*.zip
+dist/
+
+# generované podklady
+test/_preview/
+test/_shots/
+
+# pracovné poznámky — nie sú pre verejnosť
+SPEC.md
+
+# lokálne nastavenia nástroja
+.claude/
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# editory
+.vs/
+.idea/
+*.user

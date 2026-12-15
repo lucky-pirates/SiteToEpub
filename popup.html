@@ -1,0 +1,105 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>SiteToEpub</title>
+<link rel="stylesheet" href="lib/ui.css">
+<style>
+body {
+  width: 258px;
+  margin: 0;
+  padding: 8px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.check {
+  display: flex;
+  align-items: baseline;
+  gap: .55rem;
+  padding: .45rem .6rem;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.check:not(.off):hover { background: var(--paper-light); }
+
+.check input {
+  margin: 0;
+  accent-color: var(--green);
+}
+
+.check.off {
+  color: var(--muted);
+  cursor: default;
+}
+
+button {
+  display: block;
+  width: 100%;
+  border-radius: 2px;
+  font: inherit;
+  cursor: pointer;
+}
+
+button#run {
+  margin-top: .5rem;
+  padding: .5rem .7rem;
+  border: 1px solid var(--green);
+  background: var(--paper-light);
+  color: var(--green-dark);
+  text-align: center;
+  letter-spacing: .02em;
+}
+
+button#run:hover:not([disabled]) { background: var(--hover); }
+
+button#options {
+  padding: .5rem .6rem;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+}
+
+button#options:hover { background: var(--paper-light); }
+
+button[disabled] {
+  border-color: var(--rule);
+  color: var(--muted);
+  cursor: default;
+}
+
+hr {
+  border: 0;
+  height: 1px;
+  margin: 8px 4px 5px;
+  background: var(--rule);
+}
+
+.note {
+  margin: 0;
+  padding: .1rem .7rem .2rem;
+  color: var(--muted);
+  font-size: .78rem;
+  font-style: italic;
+  line-height: 1.45;
+}
+</style>
+</head>
+<body>
+<label class="check" id="translateRow">
+  <input type="checkbox" id="translate">
+  <span id="translateLabel"></span>
+</label>
+<p class="note" id="translateNote" hidden></p>
+
+<button type="button" id="run"></button>
+<p class="note" id="note" hidden></p>
+
+<hr>
+<button type="button" id="options"></button>
+
+<script type="module" src="popup.js"></script>
+</body>
+</html>

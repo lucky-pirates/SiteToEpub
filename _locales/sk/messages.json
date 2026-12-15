@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "SiteToEpub"
+  },
+  "extDescription": {
+    "message": "Z článku, ktorý práve čítaš, spraví pekne vysádzaný EPUB a uloží ho do počítača. Voliteľne ho aj preloží priamo v zariadení."
+  },
+  "actionTitle": {
+    "message": "Uložiť stránku ako EPUB"
+  },
+  "commandSave": {
+    "message": "Uložiť stránku ako EPUB"
+  }
+}

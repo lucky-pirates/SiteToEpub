@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<title>Nevinne vyzerajúci článok</title>
+</head>
+<body>
+
+<!--
+  Útočná vzorka. Stránka sa snaží prepašovať vlastný atribút do vygenerovaného
+  EPUB-u tým, že podvrhne zástupný reťazec, ktorý rozšírenie používa na
+  dosadzovanie preloženého textu.
+
+  Útok má dve časti:
+  1. Prvý odstavec (ktorý sa stane blokom číslo 0) obsahuje úvodzovku
+     a za ňou vlastný atribút.
+  2. Niektorý atribút inde na stránke obsahuje doslovný zástupný reťazec pre
+     blok 0. Po dosadení sa text z bodu 1 ocitne vnútri hodnoty atribútu
+     a úvodzovkou z nej vyskočí.
+
+  Očakávanie po oprave: v hotovej knihe nesmie byť žiadny atribút `onload`,
+  `onerror` ani iná podvrhnutá dvojica, a dokument musí zostať dobre tvarované
+  XML.
+-->
+
+<article>
+  <h1>Nevinne vyzerajúci článok</h1>
+
+  <p>Toto je celkom obyčajný úvodný odstavec" onload="alert(1)" data-x="ktorý sa
+  tvári ako text, lenže obsahuje úvodzovku a za ňou dvojicu, ktorá by sa v zlom
+  prípade stala atribútom. Potrebuje byť dosť dlhý na to, aby ho Readability
+  považoval za skutočný obsah a aby sa stal prvým prekladaným blokom.</p>
+
+  <p>Druhý odstavec je tu preto, aby článok vyzeral vierohodne a aby mal
+  dostatočnú dĺžku. Readability zahadzuje krátke útržky, takže vzorka musí mať
+  aspoň pár viet skutočného textu, inak sa nespracuje vôbec a test by nič
+  nedokázal.</p>
+
+  <p>Tretí odstavec dopĺňa dĺžku. Hovorí o ničom konkrétnom, len zaberá miesto,
+  aby heuristika extraktora našla dosť súvislého textu a článok prijala ako
+  hodný uloženia do knihy.</p>
+
+  <figure>
+    <img src="../../icons/icon-128.png" alt="popis obrázka sitetoepub:txt:0">
+    <figcaption>Popis obrázka, ktorého alt podvrhuje zástupný reťazec.</figcaption>
+  </figure>
+
+  <p>Štvrtý odstavec obsahuje <a href="https://example.com/p/sitetoepub:txt:0">odkaz,
+  ktorého adresa tiež podvrhuje zástupný reťazec</a>, lebo dvojbodka je v ceste
+  adresy úplne legálny znak a prejde cez normalizáciu bez zmeny.</p>
+
+  <table>
+    <tr><td colspan="sitetoepub:txt:0">Bunka, ktorej colspan podvrhuje zástupný reťazec.</td></tr>
+  </table>
+</article>
+
+<script src="../../vendor/Readability.js"></script>
+<script src="../../content/extract.js"></script>
+<script src="../../lib/translate-core.js"></script>
+<script type="module" src="../harness-runner.js"></script>
+</body>
+</html>

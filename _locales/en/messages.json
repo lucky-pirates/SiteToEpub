@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "SiteToEpub"
+  },
+  "extDescription": {
+    "message": "Turns the article you are reading into a neatly typeset EPUB saved on your computer. Optional on-device translation."
+  },
+  "actionTitle": {
+    "message": "Save this page as an EPUB"
+  },
+  "commandSave": {
+    "message": "Save the page as an EPUB"
+  }
+}

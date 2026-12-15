@@ -1,0 +1,284 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>SiteToEpub</title>
+<link rel="stylesheet" href="lib/ui.css">
+<style>
+body {
+  margin: 0;
+  padding: 3rem 1.5rem 5rem;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+main { max-width: 640px; margin: 0 auto; }
+
+h1 {
+  margin: 0 0 .2em;
+  font-size: 2.2rem;
+  font-weight: 400;
+  letter-spacing: -.035em;
+  line-height: 1.05;
+}
+
+.lede { margin: 0 0 2.6rem; color: var(--muted); font-style: italic; }
+
+section {
+  padding: 1.6rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+h2 {
+  margin: 0 0 1rem;
+  font-size: .72rem;
+  font-weight: 400;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  color: var(--rust);
+}
+
+.row { margin-bottom: 1.1rem; }
+.row:last-child { margin-bottom: 0; }
+
+label.line {
+  display: flex;
+  align-items: baseline;
+  gap: .6rem;
+  cursor: pointer;
+}
+
+label.line input { margin: 0; accent-color: var(--green); }
+
+.field > span {
+  display: block;
+  font-size: .78rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: .35rem;
+}
+
+input[type="text"], input[type="number"], select {
+  width: 100%;
+  padding: .5rem .7rem;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: var(--paper-light);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: .95rem;
+}
+
+input[type="number"] { width: 8rem; }
+select { width: auto; min-width: 12rem; }
+
+.hint { margin: .35rem 0 0; font-size: .8rem; color: var(--muted); }
+.indent { margin-left: 1.7rem; }
+
+button {
+  padding: .45rem 1rem;
+  border: 1px solid var(--green);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--green-dark);
+  font-family: inherit;
+  font-size: .9rem;
+  cursor: pointer;
+}
+
+button.quiet { border-color: var(--rule); color: var(--muted); }
+button:hover { background: var(--hover); }
+button[disabled] { opacity: .45; cursor: default; }
+
+.folder { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; }
+.folder-name { font-size: .9rem; color: var(--muted); }
+.folder-name strong { color: var(--ink); font-weight: 400; }
+.warn { color: var(--rust); }
+
+#status {
+  position: fixed;
+  left: 50%;
+  bottom: 1.4rem;
+  transform: translate(-50%, 1.5rem);
+  padding: .4rem 1.1rem;
+  background: var(--green-dark);
+  color: var(--paper-light);
+  border-radius: 2px;
+  font-size: .82rem;
+  letter-spacing: .08em;
+  opacity: 0;
+  transition: opacity .18s, transform .18s;
+  pointer-events: none;
+}
+
+#status.show { opacity: 1; transform: translate(-50%, 0); }
+</style>
+</head>
+<body>
+<main>
+  <h1>SiteToEpub</h1>
+  <p class="lede" id="lede"></p>
+
+  <section>
+    <h2 data-i18n="sec.language"></h2>
+    <div class="row">
+      <label class="field">
+        <span data-i18n="lbl.uiLanguage"></span>
+        <select id="uiLanguage"></select>
+      </label>
+      <p class="hint" data-i18n="hint.uiLanguage"></p>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-i18n="sec.click"></h2>
+    <div class="row">
+      <label class="line">
+        <input type="radio" name="clickAction" value="save">
+        <span data-i18n="lbl.clickSave"></span>
+      </label>
+      <label class="line">
+        <input type="radio" name="clickAction" value="menu">
+        <span data-i18n="lbl.clickMenu"></span>
+      </label>
+      <p class="hint indent" data-i18n="hint.click"></p>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-i18n="sec.target"></h2>
+    <div class="row">
+      <label class="line">
+        <input type="radio" name="target" value="downloads">
+        <span data-i18n="opt.downloads"></span>
+      </label>
+      <div class="indent row">
+        <label class="field">
+          <span data-i18n="lbl.subfolder"></span>
+          <input type="text" id="subfolder" placeholder="Epub">
+        </label>
+        <p class="hint" data-i18n="hint.subfolder"></p>
+      </div>
+    </div>
+    <div class="row">
+      <label class="line">
+        <input type="radio" name="target" value="folder">
+        <span data-i18n="opt.folder"></span>
+      </label>
+      <div class="indent row">
+        <div class="folder">
+          <button type="button" id="pick"></button>
+          <button type="button" id="forget" class="quiet"></button>
+          <span class="folder-name" id="folderName"></span>
+        </div>
+        <p class="hint" id="folderHint"></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-i18n="sec.translate"></h2>
+    <div class="row">
+      <label class="line">
+        <input type="checkbox" id="translate">
+        <span data-i18n="lbl.translate"></span>
+      </label>
+      <p class="hint indent" data-i18n="hint.translate"></p>
+      <p class="hint indent" data-i18n="hint.translateLossy"></p>
+      <p class="hint indent warn" id="translateMissing" hidden></p>
+    </div>
+    <div class="row indent">
+      <label class="field">
+        <span data-i18n="lbl.translateTo"></span>
+        <select id="translateTo"></select>
+      </label>
+      <p class="hint" id="langStatus"></p>
+      <p class="hint" data-i18n="hint.langSource"></p>
+      <p class="row"><button type="button" id="refreshLangs" class="quiet"></button></p>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-i18n="sec.filename"></h2>
+    <div class="row">
+      <label class="field">
+        <span data-i18n="lbl.template"></span>
+        <input type="text" id="filenameTemplate" placeholder="{date} - {title}">
+      </label>
+      <p class="hint"><span data-i18n="hint.templateVars"></span>
+        <code>{date}</code> <code>{time}</code> <code>{title}</code> <code>{site}</code> <code>{author}</code></p>
+      <p class="hint" id="preview"></p>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-i18n="sec.scope"></h2>
+    <div class="row">
+      <label class="line">
+        <input type="checkbox" id="followPagination">
+        <span data-i18n="lbl.follow"></span>
+      </label>
+      <p class="hint indent" data-i18n="hint.follow"></p>
+    </div>
+    <div class="row indent">
+      <label class="field">
+        <span data-i18n="lbl.maxPages"></span>
+        <input type="number" id="maxPages" min="1" max="200">
+      </label>
+    </div>
+    <div class="row">
+      <label class="line">
+        <input type="checkbox" id="includeImages">
+        <span data-i18n="lbl.images"></span>
+      </label>
+    </div>
+    <div class="row indent">
+      <label class="field">
+        <span data-i18n="lbl.maxImage"></span>
+        <input type="number" id="maxImageMB" min="0" max="50" step="0.5">
+      </label>
+      <p class="hint" data-i18n="hint.maxImage"></p>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-i18n="sec.type"></h2>
+    <div class="row">
+      <label class="line">
+        <input type="checkbox" id="colors">
+        <span data-i18n="lbl.colors"></span>
+      </label>
+      <p class="hint indent" data-i18n="hint.colors"></p>
+    </div>
+    <div class="row">
+      <label class="line">
+        <input type="checkbox" id="justify">
+        <span data-i18n="lbl.justify"></span>
+      </label>
+    </div>
+    <div class="row">
+      <label class="line">
+        <input type="checkbox" id="dropCap">
+        <span data-i18n="lbl.dropcap"></span>
+      </label>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-i18n="sec.notify"></h2>
+    <div class="row">
+      <label class="line">
+        <input type="checkbox" id="notify">
+        <span data-i18n="lbl.notify"></span>
+      </label>
+      <p class="hint indent" data-i18n="hint.badges"></p>
+    </div>
+  </section>
+</main>
+
+<div id="status"></div>
+
+<script type="module" src="options.js"></script>
+</body>
+</html>

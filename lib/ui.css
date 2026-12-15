@@ -1,0 +1,29 @@
+/* Spoločné pre obe stránky rozšírenia (nastavenia aj okno pri ikone).
+   Farby sú tie isté ako v sadzbe knihy — viď lib/style.js. */
+
+:root {
+  --paper: #eee5cf;
+  --paper-light: #f8f1df;
+  --ink: #29291f;
+  --muted: #766f5e;
+  --green: #53684b;
+  --green-dark: #304633;
+  --rust: #a3512d;
+  --rule: #c6b99b;
+  --hover: rgba(83, 104, 75, 0.09);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 1px;
+}
